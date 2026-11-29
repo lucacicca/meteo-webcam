@@ -74,6 +74,7 @@
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'post' ); ?>>
 				<h1 class="post-title"><?php the_title(); ?></h1>
+				<?php if ( ! is_page() ) : // v2.9.7: niente data sulle pagine (privacy, note d'uso, segnalazioni...): la data di pubblicazione lì è fuorviante. ?>
 				<p class="post-meta">
 					<?php
 					printf(
@@ -83,6 +84,7 @@
 					);
 					?>
 				</p>
+				<?php endif; ?>
 
 				<?php
 				if ( has_post_thumbnail() ) {

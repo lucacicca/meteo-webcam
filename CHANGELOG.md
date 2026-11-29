@@ -1,3 +1,9 @@
+## Tema Meteo Webcam — v2.9.7 (29 novembre 2026) — niente data sulle pagine
+
+- Segnalazione di Luca: /privacy-policy-2/, appena aggiornata, mostrava "Pubblicato il Dicembre 11, 2024" (data di pubblicazione della pagina) sotto il titolo, in contrasto con "Ultimo aggiornamento: novembre 2026" nel testo.
+- La riga `.post-meta` "Pubblicato il …" ora compare solo sugli articoli (`! is_page()`); le pagine (privacy, note d'uso, segnalazioni, about, siti di webcam) non la mostrano più. Card e dati strutturati invariati.
+- `MWT_VERSION` 2.9.7, header di style.css 2.9.7. Deploy: FTP di index.php + functions.php + style.css in wp-content/themes/meteo-webcam/ + flush page cache W3TC.
+
 ## Tema Meteo Webcam — v2.9.6 (29 novembre 2026) — link "Note d'uso" nel footer
 
 - Nuova pagina "Note d'uso, crediti e rimozione" (slug `note-uso`, in noindex con Yoast) al posto dei termini e condizioni: fonti e diritti delle immagini, come funziona il proxy, limiti del servizio (non è un bollettino né un servizio di sicurezza), richieste di rimozione e correzione da /segnalazioni/.
