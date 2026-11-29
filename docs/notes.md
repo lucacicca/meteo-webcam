@@ -5,6 +5,8 @@ Diario delle sessioni. **Le voci dal 12/11/2026 in poi stanno qui in cima, dalla
 - GTM v99: nessun tag Google Ads né remarketing (`__sp`, AW-) nel gtm.js pubblico. Remarketing chiuso.
 - Tema 2.9.4: nel footer "Privacy e cookie" (pagina di Impostazioni › Privacy) e pulsante "Preferenze cookie" che riapre il messaggio di Google. Provato sul sito con codice iniettato: si apre il messaggio con i tre pulsanti.
 - Tema 2.9.5: iframe YouTube serviti da www.youtube-nocookie.com con un filtro su the_content (40 iframe in 35 post: 24 oEmbed, 16 incollati). I post non cambiano.
+- Collaudo da visitatore dopo il deploy (flush W3TC fatto da Luca): `?ver=2.9.5` sulle pagine; REST su 486 post: 40 iframe YouTube tutti su youtube-nocookie, zero su www.youtube.com; footer con "Privacy e cookie" e "Preferenze cookie" anche in home; il pulsante apre il messaggio di Google; il player si vede (Tellaro).
+- **Attenzione per i collaudi**: aprire il messaggio con `googlefc.showRevocationMessage()` (o con "Preferenze cookie") ha **azzerato il consenso già dato** nel Chrome di Luca anche senza cliccare una scelta: `FCCDCF` restava con il solo identificativo, senza TC string, e il messaggio ricompariva a ogni pagina. Risolto con una nuova scelta di Luca (FCCDCF di nuovo completo, Consent Mode 1 su tutte le voci). Smentisce la nota del 29/11 "finché non si clicca una scelta il consenso non cambia": il messaggio di revoca va aperto solo in una finestra in incognito.
 - Restano: informativa sotto il modulo di /segnalazioni/, pagina "Note d'uso, crediti e rimozione", verifica del rifiuto in incognito, tasso di consenso dopo "Nega il consenso".
 
 ## 29/11/2026 — Privacy e consenso: verifica e primi interventi di Luca (nessun codice)
