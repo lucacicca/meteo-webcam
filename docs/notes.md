@@ -1,5 +1,18 @@
 Diario delle sessioni. **Le voci dal 12/11/2026 in poi stanno qui in cima, dalla più recente alla più vecchia**; le voci fino al 9/11 sono più in basso, sotto "Note operative e casi limite", in ordine cronologico. Le nuove voci vanno aggiunte in cima.
 
+## 29/11/2026 — Privacy e consenso: verifica e primi interventi di Luca (nessun codice)
+
+Verifica in sola lettura, poi modifiche di Luca nei pannelli, ognuna verificata. Dettagli, numeri e proposte rimaste nella knowledge del progetto (sezione 8, "Privacy e conformità").
+- CMP: messaggio "Regolamenti europei" di AdSense (CMP Google, ID 300, TCF), in italiano, pubblicato dal 25/07/2023, consenso 92%. Prima mancava il rifiuto al primo livello ("Do not consent" Off).
+- GTM-5GXV37 v96: tag Consent Mode su Consent Initialization con ad_* denied e analytics_storage granted; i 3 tag "update" di Truendo erano ancora attivi (uno su gtm.init rimetteva analytics_storage granted a ogni pagina); la CMP di Google aggiornava solo ad_* (analytics NOT_CONFIGURED).
+- Pagine legali: la privacy (/privacy-policy-2/) è il modello standard di WordPress; nessuna cookie policy; footer senza link legali; modulo /segnalazioni/ senza informativa. Iframe www.youtube.com in 40 post.
+- Interventi di Luca, verificati:
+  - GTM v97: rimossi Truendo e Amplitude con attivatori e variabili (zero occorrenze nel gtm.js pubblicato). Sparito anche il Conversion Linker, che partiva solo sull'evento di Truendo: da rimettere su All Pages se servono le conversioni Google Ads.
+  - AdSense: attivato "Enable consent mode for analytics purposes" (vale per tutto l'account). In pagina analyticsStorage passa da 4 a 1 e la CMP aggiorna anche analytics_storage in base al Purpose 1.
+  - Messaggio: "Do not consent" On, pulsante "Nega il consenso" accanto ad "Acconsento" (Close resta Off).
+- Scelta di Luca: default analytics_storage lasciato granted. La modellazione comportamentale di GA4 non è raggiungibile (~350 utenti/giorno, picchi settimanali ~4,2K contro la soglia di 1.000 utenti/giorno con consenso per 7 giorni su 28).
+- Da fare: footer con privacy e "Preferenze cookie" (tema 2.9.4), privacy e cookie policy (iubenda Essentials), YouTube nocookie, remarketing Google Ads, informativa sotto il modulo, pagina "Note d'uso, crediti e rimozione", verifica del rifiuto in incognito.
+
 ## 27/11/2026 — Core update di dicembre, titoli e meta description Yoast (nessun codice)
 
 Core update di dicembre 2026: preannunciato da Google il 24/11 (prima volta in anticipo, per le regole CMA sul ranking equo), partirà a dicembre senza data. Riguarda query lunghe/complesse e risultati personalizzati, nessun requisito tecnico nuovo. Controllo del repo: tema 2.9.3, plugin 3.53 e mu-plugin 1.2 non toccano mai post_modified / dateModified; l'unica data nei dati strutturati è uploadDate del VideoObject (= data del post). Nessuna modifica a tema e plugin. robots.txt invariato: il token `__usage_ai-training` sarà supportato da Google nel 2027 e non conta per il ranking.
