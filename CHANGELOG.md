@@ -1,3 +1,10 @@
+## Tema Meteo Webcam — v2.9.5 (29 novembre 2026) — YouTube in modalità privacy avanzata
+
+- Dal controllo privacy del 29/11: 40 iframe YouTube in 35 post (24 da oEmbed di WordPress, 16 incollati a mano), tutti su `www.youtube.com/embed/`, che imposta cookie di YouTube al caricamento, prima di qualsiasi scelta nel messaggio di consenso.
+- Nuovo filtro `mwt_youtube_nocookie` su `the_content` (priorità 20, dopo autoembed e shortcode): nel `src` degli iframe `www.youtube.com/embed/` (anche `//youtube.com/embed/`) diventa `https://www.youtube-nocookie.com/embed/`. Solo in output, i post non cambiano; ID, parametri (`feature`, `si`, `controls`) e attributi restano uguali. I link testuali a YouTube non vengono toccati.
+- Il VideoObject JSON-LD continua a usare `www.youtube.com/embed/{ID}` e `watch?v=` (URL canonici). Il CSS 16:9 copriva già `youtube-nocookie`.
+- `MWT_VERSION` 2.9.5, header di style.css 2.9.5. Deploy: FTP di functions.php + style.css (+ index.php della 2.9.4, se non ancora caricato) in wp-content/themes/meteo-webcam/ + flush page cache W3TC.
+
 ## Tema Meteo Webcam — v2.9.4 (29 novembre 2026) — link legali nel footer
 
 - Dal controllo privacy del 29/11: il footer non aveva né il link alla privacy né un modo per riaprire le preferenze di consenso (serve per revocare il consenso, e il testo della nuova privacy cita il link "Preferenze cookie").

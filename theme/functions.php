@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MWT_VERSION', '2.9.4' ); // v2.9.4: footer con link alla privacy (Impostazioni › Privacy) e pulsante "Preferenze cookie" che riapre il messaggio di consenso di Google. v2.9.3: VideoObject anche per i video inseriti con [embed]URL[/embed]. v2.9.2: lettore video WordPress a tutta larghezza della colonna (prima 640px fissi). v2.9.1: spazio sotto i video del lettore WordPress (.wp-video), la webcam che segue non resta attaccata. v2.9: sottocategorie (card con miniatura e conteggio) in testa alle categorie che ne hanno. v2.8: lente di ricerca sulla stessa riga del menu (desktop) e in alto a destra (mobile). v2.7.1: miniature Related Posts (CRP) lazy. v2.7: loading/fetchpriority solo sulla featured del post singolo + prima card eager in home; asset Contact Form 7 solo dove c'e' un modulo (/segnalazioni/). v2.6: webcam precedente/successiva nel post singolo + ricerca nell'header (icona con overlay) e nel post singolo. Storia: v2.5 pulita post-mwt_focuskw; v2.3 pulita post-rollout link; v2.1 fix XSLT sitemap
+define( 'MWT_VERSION', '2.9.5' ); // v2.9.5: iframe YouTube serviti da www.youtube-nocookie.com (modalità privacy avanzata), solo in output. v2.9.4: footer con link alla privacy (Impostazioni › Privacy) e pulsante "Preferenze cookie" che riapre il messaggio di consenso di Google. v2.9.3: VideoObject anche per i video inseriti con [embed]URL[/embed]. v2.9.2: lettore video WordPress a tutta larghezza della colonna (prima 640px fissi). v2.9.1: spazio sotto i video del lettore WordPress (.wp-video), la webcam che segue non resta attaccata. v2.9: sottocategorie (card con miniatura e conteggio) in testa alle categorie che ne hanno. v2.8: lente di ricerca sulla stessa riga del menu (desktop) e in alto a destra (mobile). v2.7.1: miniature Related Posts (CRP) lazy. v2.7: loading/fetchpriority solo sulla featured del post singolo + prima card eager in home; asset Contact Form 7 solo dove c'e' un modulo (/segnalazioni/). v2.6: webcam precedente/successiva nel post singolo + ricerca nell'header (icona con overlay) e nel post singolo. Storia: v2.5 pulita post-mwt_focuskw; v2.3 pulita post-rollout link; v2.1 fix XSLT sitemap
 
 /* ============ Setup ============ */
 
@@ -400,6 +400,30 @@ function mwt_widgets_init() {
 	) );
 }
 add_action( 'widgets_init', 'mwt_widgets_init' );
+
+/* ============ YouTube in modalità privacy avanzata (v2.9.5) ============ */
+
+/**
+ * Gli iframe YouTube (oEmbed di WordPress e iframe incollati a mano) puntano a
+ * www.youtube.com/embed/: il player imposta cookie di YouTube già al caricamento,
+ * prima di qualsiasi scelta nel messaggio di consenso. Con www.youtube-nocookie.com
+ * (modalità privacy avanzata di YouTube) i cookie non vengono impostati finché il
+ * visitatore non avvia il video. Sostituzione solo in output: i post non cambiano,
+ * ID, parametri (?feature, ?si, controls) e attributi restano identici.
+ * Priorità 20: dopo autoembed (8) e shortcode (11), così copre anche l'oEmbed.
+ * Il VideoObject JSON-LD continua a usare www.youtube.com (URL canonico del video).
+ */
+function mwt_youtube_nocookie( $content ) {
+	if ( false === stripos( (string) $content, 'youtube.com/embed/' ) ) {
+		return $content;
+	}
+	return preg_replace(
+		'#(<iframe\b[^>]*?\bsrc=["\'])(?:https?:)?//(?:www\.)?youtube\.com/embed/#i',
+		'$1https://www.youtube-nocookie.com/embed/',
+		$content
+	);
+}
+add_filter( 'the_content', 'mwt_youtube_nocookie', 20 );
 
 /* ============ Video SEO: VideoObject JSON-LD per embed YouTube e file video (v1.8/v1.9) ============ */
 
