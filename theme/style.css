@@ -2,8 +2,8 @@
 Theme Name: Meteo Webcam
 Theme URI: https://www.meteo-webcam.it
 Author: Luca Ciccarelli
-Description: Tema leggero per directory di webcam meteo e blog di viaggio: home a griglia di card 16:9, articolo singolo con immagine in evidenza e webcam live servite dal plugin Meteo Webcam Proxy. Zero JavaScript nel tema, un solo foglio di stile, nessuna richiesta esterna. Compatibile con Google Site Kit / AdSense.
-Version: 2.9.3
+Description: Tema leggero per directory di webcam meteo e blog di viaggio: home a griglia di card 16:9, articolo singolo con immagine in evidenza e webcam live servite dal plugin Meteo Webcam Proxy. JavaScript minimo inline (ricerca, preferenze cookie), un solo foglio di stile, nessuna richiesta esterna. Compatibile con Google Site Kit / AdSense.
+Version: 2.9.4
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -353,6 +353,15 @@ a:hover, a:focus { color: var(--accent-dark); text-decoration: underline; }
   padding-top: 18px;
   padding-bottom: 18px;
 }
+
+.footer-legal { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.footer-legal a, .cookie-prefs { color: var(--text-soft); }
+.cookie-prefs {
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; cursor: pointer;
+}
+.footer-legal a:hover, .footer-legal a:focus,
+.cookie-prefs:hover, .cookie-prefs:focus { color: var(--accent-dark); text-decoration: underline; }
 
 /* ============ Accessibilità ============ */
 .screen-reader-text {

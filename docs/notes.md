@@ -1,5 +1,11 @@
 Diario delle sessioni. **Le voci dal 12/11/2026 in poi stanno qui in cima, dalla più recente alla più vecchia**; le voci fino al 9/11 sono più in basso, sotto "Note operative e casi limite", in ordine cronologico. Le nuove voci vanno aggiunte in cima.
 
+## 29/11/2026 (pomeriggio) — Privacy: footer con link legali (tema 2.9.4)
+
+- GTM v99: nessun tag Google Ads né remarketing (`__sp`, AW-) nel gtm.js pubblico. Remarketing chiuso.
+- Tema 2.9.4: nel footer "Privacy e cookie" (pagina di Impostazioni › Privacy) e pulsante "Preferenze cookie" che riapre il messaggio di Google. Provato sul sito con codice iniettato: si apre il messaggio con i tre pulsanti.
+- Restano: YouTube nocookie, informativa sotto il modulo di /segnalazioni/, pagina "Note d'uso, crediti e rimozione", verifica del rifiuto in incognito, tasso di consenso dopo "Nega il consenso".
+
 ## 29/11/2026 — Privacy e consenso: verifica e primi interventi di Luca (nessun codice)
 
 Verifica in sola lettura, poi modifiche di Luca nei pannelli, ognuna verificata. Dettagli, numeri e proposte rimaste nella knowledge del progetto (sezione 8, "Privacy e conformità").

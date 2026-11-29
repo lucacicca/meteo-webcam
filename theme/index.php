@@ -212,12 +212,29 @@
 	<div class="wrap">
 		<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
 		<span><?php bloginfo( 'description' ); ?></span>
+		<nav class="footer-legal" aria-label="<?php esc_attr_e( 'Note legali', 'meteo-webcam' ); ?>">
+			<?php $mwt_privacy = get_privacy_policy_url(); if ( $mwt_privacy ) : ?>
+				<a href="<?php echo esc_url( $mwt_privacy ); ?>"><?php esc_html_e( 'Privacy e cookie', 'meteo-webcam' ); ?></a>
+			<?php endif; ?>
+			<button type="button" class="cookie-prefs"><?php esc_html_e( 'Preferenze cookie', 'meteo-webcam' ); ?></button>
+		</nav>
 	</div>
 </footer>
 
 <?php wp_footer(); ?>
 
 <script>
+(function () {
+	// v2.9.4: "Preferenze cookie" riapre il messaggio di consenso di Google (CMP di AdSense).
+	var prefs = document.querySelector('.cookie-prefs');
+	if (prefs) {
+		prefs.addEventListener('click', function () {
+			window.googlefc = window.googlefc || {};
+			window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+			window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
+		});
+	}
+})();
 (function () {
 	var toggle = document.querySelector('.search-toggle');
 	var overlay = document.getElementById('mwt-search-overlay');

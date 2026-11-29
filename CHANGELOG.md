@@ -1,3 +1,11 @@
+## Tema Meteo Webcam — v2.9.4 (29 novembre 2026) — link legali nel footer
+
+- Dal controllo privacy del 29/11: il footer non aveva né il link alla privacy né un modo per riaprire le preferenze di consenso (serve per revocare il consenso, e il testo della nuova privacy cita il link "Preferenze cookie").
+- Footer: link "Privacy e cookie" alla pagina scelta in Impostazioni › Privacy (`get_privacy_policy_url()`, oggi /privacy-policy-2/; il link sparisce se la pagina non è impostata) e pulsante "Preferenze cookie" che riapre il messaggio della CMP di Google con `googlefc.callbackQueue.push(() => googlefc.showRevocationMessage())`. Finché il visitatore non sceglie, il consenso dato resta invariato.
+- È un `<button>` (non un link `#`), stilato come i link del footer; lo script è inline accanto a quello della ricerca, nessun file in più.
+- Provato sul sito con markup e script iniettati: il clic apre il messaggio con "Acconsento", "Nega il consenso" e "Gestisci le opzioni".
+- `MWT_VERSION` 2.9.4, header di style.css 2.9.4. Deploy: FTP di index.php + functions.php + style.css in wp-content/themes/meteo-webcam/ + flush page cache W3TC.
+
 ## v3.53 (26 novembre 2026) — segnaposto __ts__ nell'URL sorgente
 
 - Segnalazione di Luca: /prato-nevoso/ non si aggiornava. Controllo da visitatore: il nostro full (3840×2160) riportava la stampa "giovedì 19 novembre 2026, 07:04" mentre la sorgente con `?time=` era del 26/11 alle 11:09. Il nostro file veniva comunque riscritto ogni 10 minuti (Last-Modified fresco): il contenuto scaricato era vecchio.
