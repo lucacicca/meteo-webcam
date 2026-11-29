@@ -1,3 +1,9 @@
+## Tema Meteo Webcam — v2.9.6 (29 novembre 2026) — link "Note d'uso" nel footer
+
+- Nuova pagina "Note d'uso, crediti e rimozione" (slug `note-uso`, in noindex con Yoast) al posto dei termini e condizioni: fonti e diritti delle immagini, come funziona il proxy, limiti del servizio (non è un bollettino né un servizio di sicurezza), richieste di rimozione e correzione da /segnalazioni/.
+- Footer: link "Note d'uso" tra "Privacy e cookie" e "Preferenze cookie", con `get_page_by_path( 'note-uso' )`: compare solo se la pagina esiste ed è pubblicata, quindi tema e pagina si possono caricare in qualsiasi ordine.
+- `MWT_VERSION` 2.9.6, header di style.css 2.9.6 (nessuna modifica CSS). Deploy: FTP di index.php + functions.php + style.css in wp-content/themes/meteo-webcam/ + flush page cache W3TC.
+
 ## Tema Meteo Webcam — v2.9.5 (29 novembre 2026) — YouTube in modalità privacy avanzata
 
 - Dal controllo privacy del 29/11: 40 iframe YouTube in 35 post (24 da oEmbed di WordPress, 16 incollati a mano), tutti su `www.youtube.com/embed/`, che imposta cookie di YouTube al caricamento, prima di qualsiasi scelta nel messaggio di consenso.

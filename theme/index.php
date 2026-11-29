@@ -216,6 +216,9 @@
 			<?php $mwt_privacy = get_privacy_policy_url(); if ( $mwt_privacy ) : ?>
 				<a href="<?php echo esc_url( $mwt_privacy ); ?>"><?php esc_html_e( 'Privacy e cookie', 'meteo-webcam' ); ?></a>
 			<?php endif; ?>
+			<?php $mwt_note = get_page_by_path( 'note-uso' ); if ( $mwt_note && 'publish' === $mwt_note->post_status ) : ?>
+				<a href="<?php echo esc_url( get_permalink( $mwt_note ) ); ?>"><?php esc_html_e( "Note d'uso", 'meteo-webcam' ); ?></a>
+			<?php endif; ?>
 			<button type="button" class="cookie-prefs"><?php esc_html_e( 'Preferenze cookie', 'meteo-webcam' ); ?></button>
 		</nav>
 	</div>

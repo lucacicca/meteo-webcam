@@ -7,7 +7,9 @@ Diario delle sessioni. **Le voci dal 12/11/2026 in poi stanno qui in cima, dalla
 - Tema 2.9.5: iframe YouTube serviti da www.youtube-nocookie.com con un filtro su the_content (40 iframe in 35 post: 24 oEmbed, 16 incollati). I post non cambiano.
 - Collaudo da visitatore dopo il deploy (flush W3TC fatto da Luca): `?ver=2.9.5` sulle pagine; REST su 486 post: 40 iframe YouTube tutti su youtube-nocookie, zero su www.youtube.com; footer con "Privacy e cookie" e "Preferenze cookie" anche in home; il pulsante apre il messaggio di Google; il player si vede (Tellaro).
 - **Attenzione per i collaudi**: aprire il messaggio con `googlefc.showRevocationMessage()` (o con "Preferenze cookie") ha **azzerato il consenso già dato** nel Chrome di Luca anche senza cliccare una scelta: `FCCDCF` restava con il solo identificativo, senza TC string, e il messaggio ricompariva a ogni pagina. Risolto con una nuova scelta di Luca (FCCDCF di nuovo completo, Consent Mode 1 su tutte le voci). Smentisce la nota del 29/11 "finché non si clicca una scelta il consenso non cambia": il messaggio di revoca va aperto solo in una finestra in incognito.
-- Restano: informativa sotto il modulo di /segnalazioni/, pagina "Note d'uso, crediti e rimozione", verifica del rifiuto in incognito, tasso di consenso dopo "Nega il consenso".
+- /segnalazioni/: Luca ha aggiunto nella pagina, sotto lo shortcode del modulo, un paragrafo `.form-privacy` con l'informativa (campi del modulo, solo per rispondere, Akismet, link alla privacy). Verificato da visitatore. Cookie `_fbp` nel Chrome di Luca: nessun pixel Facebook nelle pagine né in GTM v99, è un residuo.
+- Tema 2.9.6: link "Note d'uso" nel footer verso la pagina con slug `note-uso` (solo se pubblicata). Testo della pagina preparato da Claude, da pubblicare da Luca in noindex.
+- Restano: verifica del rifiuto in incognito, tasso di consenso dopo "Nega il consenso".
 
 ## 29/11/2026 — Privacy e consenso: verifica e primi interventi di Luca (nessun codice)
 
